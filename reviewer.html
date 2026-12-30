@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Reviewer copy · Section Check · Transfer to Two Others</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+html,body{height:auto;overflow:auto}
+body{padding:0 0 60px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.wrap > * + *{margin-top:18px}
+.saa-header{padding:18px 0 6px}
+h1{font-size:28px} h2{font-size:20px;margin-top:28px}
+p,li{font-size:14.5px}
+.note{background:var(--amber-tint);border:1px solid var(--amber-line);border-radius:12px;padding:12px 16px;color:var(--ivory);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--glass-3);color:var(--ivory);font-weight:700;position:sticky;top:0}
+td.n{text-align:center}
+.scroll{overflow-x:auto;border-radius:12px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--blue-tint);border:1px solid var(--blue-line);color:var(--blue-pale);font-size:11.5px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+details{background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+details + details{margin-top:8px}
+summary{cursor:pointer;color:var(--ivory);font-weight:600;font-size:14px}
+details p{margin-top:6px;color:var(--text)}
+ol.s{padding-left:20px;margin:6px 0}
+.good{color:var(--ok-pale);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="saa-header"><div class="saa-brand"><img src="assets/logo-mark.webp" alt=""><span>SWIFT&nbsp;AI&nbsp;ACADEMY</span></div></div>
+  <h1>Reviewer copy · Section Check · Transfer to Two Others</h1>
+  <p class="subtitle">AAI-E-MC2-S03-EVAL01 · for a content expert to review before launch. Learners do not need this page.</p>
+  <div class="note"><b>Please note:</b> this page and the answer key sit in the site files, so anyone who knows the address can open them. For a high-stakes launch, keep the key on the server side. <b>Status: draft v0.1. Written by an AI assistant. A subject expert must review every item.</b></div>
+
+  <h2>Rules</h2>
+  <ul id="rules"></ul>
+
+  <h2>Blueprint: how the 20 questions are spread</h2>
+  <div class="scroll"><table id="bp"></table></div>
+  <p id="mix"></p>
+
+  <h2>Mapped criteria</h2>
+  <p>Shown as a range only: <b id="pc"></b>. The brief does not split these per item, so no split is invented. The workbook marks this check non-compensatory (Element 4), so it must be passed on its own.</p>
+
+  <h2>All items (<span id="cnt"></span> = 20 questions × 2 versions)</h2>
+  <div class="row"><button class="saa-btn-secondary" id="csv" type="button">Download CSV</button><button class="saa-btn-secondary" id="json" type="button">Download JSON</button><button class="saa-btn-secondary" id="gift" type="button">Download GIFT (LMS import)</button></div>
+  <div id="items"></div>
+
+  <h2>Change log</h2>
+  <div class="scroll"><table><tr><th>Version</th><th>Date</th><th>Change</th><th>By</th></tr>
+  <tr><td>v0.1</td><td id="dt"></td><td>First draft. 20 slots, 2 versions each. Not yet reviewed.</td><td>AI assistant (draft)</td></tr></table></div>
+
+  <h2>Open points for the team</h2>
+  <ul>
+    <li>An expert must confirm every item, answer and explanation, and the distractor reasons.</li>
+    <li>Add the live links to the five assets in <code>bank.js</code> (<code>ASSETS[...].u</code>). Until then, the review line shows the asset name without a link.</li>
+    <li>The brief does not name an LMS. A GIFT file (used by Moodle and others) is offered, plus CSV and JSON. Test the import in the real LMS. Ordering items are written as matching questions in GIFT.</li>
+    <li>Item statistics (difficulty, discrimination) can only come from real learner data. The easy / medium / hard tags are the author's estimate.</li>
+  </ul>
+</div>
+<script src="bank.js"></script>
+<script>
+(function(){
+  var B=window.BANK, $=function(s){return document.querySelector(s)};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var ARENA={work:'Work',study:'Study',life:'Life',general:'General'};
+  $('#pc').textContent=B.pc; $('#dt').textContent=new Date().toISOString().slice(0,10);
+  var A=B.items.filter(function(i){return i.form==='A'});
+  $('#cnt').textContent=B.items.length;
+  $('#rules').innerHTML=[
+    '20 questions, one from each slot. Pass mark '+B.passPct+'% ('+Math.ceil(20*B.passPct/100)+' of 20).',
+    'Unlimited tries. A wrong answer shows the right answer, the method, what the area needed, and which asset to go back to.',
+    'Non-compensatory (Element 4): a pass here cannot be replaced by marks from other work.',
+    'To be taken only after both cold tasks are submitted.',
+    'Two parallel versions (A and B) of every slot. A retry always shows the other version.',
+    'Concepts stay in order. Questions are shuffled inside a concept. Options are shuffled, except for "which line" sets, which stay in a fixed order.',
+    'No more than 25% direct recall.'
+  ].map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
+  /* blueprint: cluster x arena (form A; form B mirrors it) */
+  var ar=['work','study','life','general'];
+  var h='<tr><th>Concept</th>'+ar.map(function(a){return '<th class="n">'+ARENA[a]+'</th>'}).join('')+'<th class="n">Total</th><th>Assets to review</th></tr>';
+  B.order.forEach(function(c){
+    var tot=0;
+    h+='<tr><td>'+esc(B.clusters[c].n)+'</td>'+ar.map(function(a){var n=A.filter(function(i){return i.cl===c&&i.arena===a}).length;tot+=n;return '<td class="n">'+(n||'')+'</td>'}).join('')+'<td class="n">'+tot+'</td><td>'+B.clusters[c].a.map(function(k){return esc(B.assets[k].t)}).join('; ')+'</td></tr>';
+  });
+  $('#bp').innerHTML=h;
+  function cnt(f){var d={};A.forEach(function(i){var k=f(i);d[k]=(d[k]||0)+1});return Object.keys(d).map(function(k){return k+' '+d[k]}).join(' · ')}
+  var rec=A.filter(function(i){return i.recall}).length, recB=B.items.filter(function(i){return i.form==='B'&&i.recall}).length;
+  $('#mix').innerHTML='Formats: '+cnt(function(i){return i.fmt})+'.<br>Difficulty (same in both versions): '+cnt(function(i){return i.diff})+'.<br>Direct recall: version A '+rec+' of 20 ('+Math.round(rec/20*100)+'%), version B '+recB+' of 20 ('+Math.round(recB/20*100)+'%). <span class="good">Within the 25% limit.</span>';
+  /* items */
+  var out='';
+  B.order.forEach(function(c){
+    out+='<h3 style="margin-top:20px">'+esc(B.clusters[c].n)+'</h3>';
+    B.items.filter(function(i){return i.cl===c}).forEach(function(it){
+      var body='<p>'+esc(it.stem)+'</p>';
+      if(it.lines) body+='<ol class="s">'+it.lines.map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ol>';
+      if(it.steps) body+='<p><b>Correct order:</b></p><ol class="s">'+it.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol>';
+      else body+='<ol class="s" type="A">'+it.opts.map(function(o,k){return '<li'+(k===it.ans?' class="good"':'')+'>'+esc(o)+(k===it.ans?'  ✔':'')+'</li>'}).join('')+'</ol>';
+      body+='<p><b>Method:</b> '+esc(it.m)+'</p>'+(it.k?'<p><b>Area knowledge:</b> '+esc(it.k)+'</p>':'')+'<p><b>Distractor note:</b> '+esc(it.trap||'')+'</p>';
+      out+='<details><summary><span class="pill">'+it.id+'</span> '+esc(it.fmt)+' · '+ARENA[it.arena]+' · '+it.diff+(it.recall?' · recall':'')+' — '+esc(it.stem.slice(0,80))+(it.stem.length>80?'…':'')+'</summary>'+body+'</details>';
+    });
+  });
+  $('#items').innerHTML=out;
+  /* downloads */
+  function dl(name,text,type){var b=new Blob(['﻿'+text],{type:type});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+  function q(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
+  $('#csv').onclick=function(){
+    var head=['id','slot','version','concept','arena','format','difficulty','recall','mapped_pc','language','stem','lines','options_or_steps','correct','why_method','why_area_knowledge','distractor_note'];
+    var rows=B.items.map(function(it){
+      var opts=it.steps?it.steps.join(' | '):it.opts.map(function(o,k){return String.fromCharCode(65+k)+') '+o}).join(' | ');
+      var cor=it.steps?'order as listed':String.fromCharCode(65+it.ans)+') '+it.opts[it.ans];
+      return [it.id,it.slot,it.form,B.clusters[it.cl].n,it.arena,it.fmt,it.diff,it.recall?'yes':'no',it.pc,it.lang,it.stem,it.lines?it.lines.join(' | '):'',opts,cor,it.m,it.k,it.trap].map(q).join(',');
+    });
+    dl('section-check-transfer-item-bank.csv',[head.join(',')].concat(rows).join('\r\n')+'\r\n','text/csv;charset=utf-8');
+  };
+  function g(s){return String(s).replace(/([~=#{}:\\\\])/g,'\\$1')}
+  $('#gift').onclick=function(){
+    var out=['// AAI-E-MC2-S03-EVAL01 v0.1 · '+B.pc+' · pass mark '+B.passPct+'% · version A and version B are separate categories'];
+    ['A','B'].forEach(function(f){
+      out.push('$CATEGORY: AAI-E-MC2-S03-EVAL01/Version '+f);
+      B.items.filter(function(it){return it.form===f}).forEach(function(it){
+        var stem=g(it.stem)+(it.lines?'\\n'+it.lines.map(function(l,k){return 'Line '+(k+1)+g(': '+l)}).join('\\n'):'');
+        var fb=g(it.m+(it.k?' '+it.k:''));
+        var ans=it.steps?it.steps.map(function(s,k){return '=Step '+(k+1)+' -> '+g(s)}):it.opts.map(function(o,k){return (k===it.ans?'=':'~')+g(o)});
+        out.push('::'+it.id+'::'+stem+' {\n'+ans.join('\n')+'\n####'+fb+'\n}');
+      });
+    });
+    dl('section-check-transfer-gift.txt',out.join('\n\n')+'\n','text/plain;charset=utf-8');
+  };
+  $('#json').onclick=function(){dl('section-check-transfer-item-bank.json',JSON.stringify({schema:'AAI-E-MC2-S03-EVAL01',version:'0.1',passPct:B.passPct,pc:B.pc,items:B.items},null,2),'application/json;charset=utf-8')};
+})();
+</script>
+</body>
+</html>

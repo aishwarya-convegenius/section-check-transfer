@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="schema" content="AAI-E-MC2-S03-EVAL01">
+<meta name="mapped-pc" content="PC 4.1 to 4.5">
+<title>Section Check · Transfer to Two Others</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <div class="saa-header">
+    <div class="saa-brand">
+      <img src="assets/logo-mark.webp" alt="">
+      <span>SWIFT&nbsp;AI&nbsp;ACADEMY</span>
+    </div>
+  </div>
+
+  <main class="deck saa-card">
+    <div id="stage" class="stage" aria-live="off"></div>
+    <footer class="foot" id="foot">
+      <div id="gate" class="gate" role="status" aria-live="polite"></div>
+      <div class="foot-row">
+        <div class="foot-mid"><div id="bar" class="bar" aria-hidden="true"><i id="barfill"></i></div><span id="count" class="count"></span></div>
+        <button type="button" id="act" class="saa-btn-primary">Start</button>
+      </div>
+    </footer>
+  </main>
+
+</div>
+<noscript><p style="padding:24px;color:#fff">This check needs JavaScript. Please turn it on and reload.</p></noscript>
+<script src="bank.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
